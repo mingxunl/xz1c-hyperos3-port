@@ -15,7 +15,7 @@ def parse(path):
     orr = ok + p(f[0])
     os_ = orr + p(f[2])
     odt = os_ + p(f[4])
-    return dict(raw=d, f=f, cmd=cmd, ps=ps, id=d[576:592],
+    return dict(raw=d, f=f, cmd=cmd, ps=ps, id=d[48:64],
                 kernel=d[ok:ok+f[0]], ramdisk=d[orr:orr+f[2]], dtb=d[odt:odt+f[4]])
 
 def walk_cpio(raw):
@@ -111,7 +111,7 @@ def build_boot(header_src, kernel, ramdisk, dtb, cmd, out):
     assert len(cmdline) <= 512
     hdr = b'ANDROID!' + struct.pack('<10I', *f) + header_src['id'] + \
           cmdline.ljust(512, b'\x00') + b'\x00' * 1024
-    assert len(hdr) == 1632
+    assert len(hdr) == 1600
     body = hdr.ljust(ps, b'\x00')
     body += kernel + b'\x00' * (p(len(kernel)) - len(kernel))
     body += ramdisk + b'\x00' * (p(len(ramdisk)) - len(ramdisk))
