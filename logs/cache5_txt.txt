@@ -1,0 +1,15 @@
+=== H5 START ===
+ROOT /debug_ramdisk
+ROOT /dev
+ROOT /init
+ROOT /init.real
+ROOT /metadata
+ROOT /mnt
+ROOT /proc
+ROOT /root
+ROOT /sbin
+ROOT /second_stage_resources
+ROOT /sys
+ROOT /system
+3000+0 records out
+12288000 bytes (12 M) copied, 1.184 s, 10 M/s

@@ -1,0 +1,51 @@
+# 镜像与厂商文件（体积过大 / 版权原因，不入库）
+*.img
+*.bin
+*.apk
+*.zip
+*.cpio
+*.cpio.gz
+*.cpio.xz
+*.vmlinux
+*.elf
+
+# TWRP / recovery 产物
+rd_a16/
+rd_sagit/
+twrprd/
+boot_build/
+
+# 解出的厂商分区内容
+v_sagit/
+vlilac/
+vsagit/
+ov/
+odm/
+lib/
+lib64/
+bin/
+etc/
+app/
+firmware/
+dsp/
+bt_firmware/
+rfs/
+arm64/
+
+# 大日志（保留小体积摘录即可）
+*.log
+kmsg*.bin
+cache2.log
+cache3.log
+cache4.log
+cache5.log
+cache6.log
+
+# Python / 编辑器
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

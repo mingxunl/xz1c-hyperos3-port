@@ -1,0 +1,19 @@
+=== HARNESS3 START ===
+PWD /
+rootfs listing:
+ROOT /debug_ramdisk
+ROOT /dev
+ROOT /init
+ROOT /init.real
+ROOT /metadata
+ROOT /mnt
+ROOT /proc
+ROOT /root
+ROOT /sbin
+ROOT /second_stage_resources
+ROOT /sys
+ROOT /system
+=== start kmsg ===
+=== exec init.real ===
+2000+0 records out
+8192000 bytes (7.8 M) copied, 0.331143 s, 24 M/s

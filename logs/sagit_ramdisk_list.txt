@@ -1,0 +1,13 @@
+.
+system
+system/etc
+system/etc/fstab.qcom
+sys
+second_stage_resources
+proc
+mnt
+metadata
+init
+dev
+debug_ramdisk
+TRAILER!!!
