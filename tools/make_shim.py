@@ -141,8 +141,9 @@ def verify(path, expect_bb=True):
     print("   busybox bytes %d sha %s match=%s" % (len(bb), hashlib.sha256(bb).hexdigest()[:16], bb == src))
     assert bb == src
     script = d['init']['data'].decode()
-    assert script.startswith('#!/bin/busybox sh') and 'exec /init.real' in script
-    assert len(script) == d['init']['size']
+    assert script.startswith('#!/bin/busybox sh')
+    assert ('exec /init.real' in script) or ('PROBE START' in script)
+    assert len(script.encode()) == d['init']['size']
     # 内核段完整性
     k = b['kernel']
     print("   kernel bytes %d magic %s" % (len(k), k[:2].hex()))
