@@ -34,10 +34,16 @@ def check(p):
         err.append("内核不是 gzip")
         raw_k = b''
     else:
+        import zlib as _z
+        c = _z.decompressobj(16 + _z.MAX_WBITS)
         try:
-            raw_k = gzip.decompress(k)
+            raw_k = c.decompress(k)
         except Exception as e:
             err.append("内核解压失败 %s" % e); raw_k = b''
+        if c.unused_data and c.unused_data[:4] == b'\xd0\r\xfe\xed':
+            ap = len(c.unused_data)
+            if ap not in (409240, 479004, 888244):
+                err.append("附加 DT 长度异常 %d" % ap)
     rd = d[o_r:o_r + rs]
     try:
         raw_rd = gzip.decompress(rd)
